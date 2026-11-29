@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio - Control de Edades</title>
+</head>
+<body>
+    <h2>Ejercicio : Control de edades con estadísticas</h2>
+    <div id="pantalla"></div>
+
+    <script>
+        // 1. VALIDACIÓN DE N: Pedir cantidad de edades a registrar (N > 0)
+        let n = Number(prompt("¿Cuántas edades desea ingresar? (N > 0):"));
+
+        while (isNaN(n) || n <= 0 || !Number.isInteger(n)) {
+            n = Number(prompt("Error: Ingrese una cantidad entera mayor a 0:"));
+        }
+
+        // Contadores para cada categoría
+        let ninos = 0;
+        let adolescentes = 0;
+        let adultos = 0;
+        let adultosMayores = 0;
+        let listaEdades = [];
+        let alertasEspeciales = "";
+
+        // 2. PROCESO: Ciclo repetitivo para leer y clasificar las N edades
+        for (let i = 1; i <= n; i++) {
+            let edad = Number(prompt("Ingrese la edad #" + i + " (entre 1 y 120):"));
+
+            // Validación exigida: (edad < 1) O (edad > 120)
+            while (isNaN(edad) || !Number.isInteger(edad) || (edad < 1 || edad > 120)) {
+                edad = Number(prompt("Edad inválida. Debe estar entre 1 y 120. Ingrese de nuevo la edad #" + i + ":"));
+            }
+
+            listaEdades.push(edad);
+
+            // CONDICIONES ANIDADAS PARA LAS CATEGORÍAS
+            if (edad < 18) {
+                // Grupo de menores de edad (< 18)
+                if (edad < 12) {
+                    ninos++;
+                } else {
+                    // Entre 12 y 17 años
+                    adolescentes++;
+                }
+            } else {
+                // Grupo de mayores de edad (>= 18)
+                if (edad <= 59) {
+                    adultos++;
+                } else {
+                    // 60 años o más
+                    adultosMayores++;
+
+                    // Condición anidada para mayores de 100 años
+                    if (edad > 100) {
+                        alert("Edad fuera de rango común (" + edad + " años)");
+                        alertasEspeciales += `<p style="color: darkred;">Aviso: Se ingresó ${edad} años -> "Edad fuera de rango común"</p>`;
+                    }
+                }
+            }
+        }
+
+        // 3. CÁLCULOS FINALES
+        // Porcentaje de adultos (18-59) sobre el total N (truncado a 1 decimal como en el ejemplo)
+        let porcentajeAdultos = Math.floor(((adultos / n) * 100) * 10) / 10;
+
+        // Total de menores (< 18) = niños + adolescentes
+        let totalMenores = ninos + adolescentes;
+        let masMenoresQueAdultos = (totalMenores > adultos) ? "Sí" : "No";
+
+        // 4. SALIDA DE RESULTADOS EN PANTALLA
+        document.getElementById("pantalla").innerHTML = `
+            <p><b>Edades ingresadas (${n}):</b> ${listaEdades.join(", ")}</p>
+            ${alertasEspeciales}
+            <hr>
+            <p>Niños: <b>${ninos}</b>, Adolescentes: <b>${adolescentes}</b>, Adultos: <b>${adultos}</b>, Adultos Mayores: <b>${adultosMayores}</b></p>
+            <p>% de adultos = <b>${porcentajeAdultos}%</b></p>
+            <p>Más menores que adultos: <b>${masMenoresQueAdultos}</b></p>
+        `;
+    </script>
+</body>
+</html>

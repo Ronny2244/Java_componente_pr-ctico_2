@@ -1,0 +1,46 @@
+ <script>
+// Inicio del algoritmo
+let calificacion = 0;
+
+// Entrada de datos
+calificacion = Number(prompt("Ingrese la calificación del estudiante (entre 1 y 20):"));
+
+// Proceso y salida
+if (calificacion >= 1 && calificacion <= 20) 
+{
+    if (calificacion == 19 || calificacion == 20) 
+    {
+        document.write("Nota: " + calificacion + " -> Equivalente: A (SOBRESALIENTE)");
+    } 
+    else 
+    {
+        if (calificacion >= 16 && calificacion <= 18) 
+        {
+            document.write("Nota: " + calificacion + " -> Equivalente: B (MUY BUENO)");
+        } 
+        else 
+        {
+            if (calificacion >= 13 && calificacion <= 15) 
+            {
+                document.write("Nota: " + calificacion + " -> Equivalente: C (BUENO)");
+            } 
+            else 
+            {
+                if (calificacion >= 10 && calificacion <= 12) 
+                {
+                    document.write("Nota: " + calificacion + " -> Equivalente: D (REGULAR)");
+                } 
+                else 
+                {
+                    document.write("Nota: " + calificacion + " -> Equivalente: E (DEFICIENTE)");
+                }
+            }
+        }
+    }
+} 
+else 
+{
+    document.write("Error: La nota ingresada debe estar comprendida entre 1 y 20.");
+}
+// Fin del algoritmo
+</script>

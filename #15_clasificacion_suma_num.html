@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Clasificación y Suma de Números</title>
+</head>
+<body>
+    <h2>Clasificación y suma de números</h2>
+    <div id="pantalla"></div>
+
+    <script>
+        // 1. VALIDACIÓN DE N: Solicitar cantidad N mayor a 0
+        let n = Number(prompt("¿Cuántos números enteros desea ingresar? (N > 0):"));
+
+        // Ciclo while para validar que N sea un entero mayor a 0
+        while (isNaN(n) || n <= 0 || !Number.isInteger(n)) {
+            n = Number(prompt("Error: N debe ser un número entero mayor a 0. Intente de nuevo:"));
+        }
+
+        // Variables acumuladoras y contadoras inicializadas en 0
+        let sumaPositivosPares = 0;
+        let sumaNegativosImpares = 0;
+        let multiplos3o5 = 0;
+        let totalPositivos = 0;
+        let totalNegativos = 0;
+        let listaIngresados = []; // Opcional: para mostrar los números ingresados en pantalla
+
+        // 2. PROCESO: Ciclo repetitivo for para leer los N números
+        for (let i = 1; i <= n; i++) {
+            let num = Number(prompt("Ingrese el número entero #" + i + " de " + n + ":"));
+
+            // Validamos que el dato ingresado sea un número entero
+            while (isNaN(num) || !Number.isInteger(num)) {
+                num = Number(prompt("Dato inválido. Ingrese un número ENTERO para el #" + i + ":"));
+            }
+
+            listaIngresados.push(num);
+
+            // CONDICIONES ANIDADAS DENTRO DEL CICLO
+            if (num > 0) {
+                // Contamos el total de positivos
+                totalPositivos++;
+
+                // Condición compuesta anidada: positivo Y par
+                if (num > 0 && num % 2 === 0) {
+                    sumaPositivosPares += num;
+                }
+            } else if (num < 0) {
+                // Contamos el total de negativos
+                totalNegativos++;
+
+                // Condición compuesta anidada: negativo E impar
+                // Nota: en JS el residuo de un negativo impar es -1, por eso usamos !== 0
+                if (num < 0 && num % 2 !== 0) {
+                    sumaNegativosImpares += num;
+                }
+            }
+
+            // Condición compuesta con O (||) para contar múltiplos de 3 o 5
+            if (num % 3 === 0 || num % 5 === 0) {
+                multiplos3o5++;
+            }
+        }
+
+        // 3. COMPARACIÓN FINAL: Positivos vs Negativos
+        let comparacion = "";
+        if (totalPositivos > totalNegativos) {
+            comparacion = "Positivos > Negativos";
+        } else if (totalPositivos < totalNegativos) {
+            comparacion = "Positivos < Negativos";
+        } else {
+            comparacion = "Positivos = Negativos";
+        }
+
+        // 4. SALIDA DE DATOS EN EL NAVEGADOR
+        document.getElementById("pantalla").innerHTML = `
+            <p><b>Números ingresados (${n}):</b> ${listaIngresados.join(", ")}</p>
+            <hr>
+            <p>Suma positivos pares = <b>${sumaPositivosPares}</b></p>
+            <p>Suma negativos impares = <b>${sumaNegativosImpares}</b></p>
+            <p>Múltiplos de 3 o 5 = <b>${multiplos3o5}</b></p>
+            <p>Comparación: <b>${comparacion}</b></p>
+        `;
+    </script>
+</body>
+</html>

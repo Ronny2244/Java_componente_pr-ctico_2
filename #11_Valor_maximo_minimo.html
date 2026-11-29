@@ -1,0 +1,35 @@
+<script>
+//Inicio del algoritmo
+let maximo, minimo;
+
+
+let cantidad = prompt("Ingrese el valor (s para salir):");
+maximo = Number(cantidad);
+minimo = Number(cantidad);
+
+if (cantidad == "s") { 
+    document.write("No se ingresaron valores");
+}
+else {
+   while (cantidad !== "s") {
+    let valor = Number(cantidad);
+    
+    
+    
+    if (valor > maximo) {
+        maximo = valor;
+    }
+    if (valor < minimo) {
+        minimo = valor;
+    }
+
+    cantidad = prompt("Ingrese un valor (s para salir):");
+}
+
+document.write("Máximo: " + maximo + "<br>");
+document.write("Mínimo: " + minimo);
+}
+
+
+
+</script>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro Climático Avanzado</title>
+</head>
+<body>
+    <h2>Registro climático avanzado</h2>
+    <div id="pantalla"></div>
+
+    <script>
+        // 1. VALIDACIÓN DE N: Solicitar cantidad N mayor a 0
+        let n = Number(prompt("¿Cuántos registros de temperatura desea ingresar? (N > 0):"));
+
+        while (isNaN(n) || n <= 0 || !Number.isInteger(n)) {
+            n = Number(prompt("Error: N debe ser un número entero mayor a 0. Intente de nuevo:"));
+        }
+
+        // Variables acumuladoras, contadoras y listas
+        let sumaTemperaturas = 0;
+        let extremas = 0;
+        let listaTemperaturas = [];
+        let detalleClasificacion = "";
+
+        // 2. PROCESO: Ciclo repetitivo for para leer y clasificar las N temperaturas
+        for (let i = 1; i <= n; i++) {
+            let temp = Number(prompt("Ingrese la temperatura #" + i + " de " + n + " (en °C):"));
+
+            while (isNaN(temp)) {
+                temp = Number(prompt("Error: Ingrese una temperatura válida en °C para el registro #" + i + ":"));
+            }
+
+            listaTemperaturas.push(temp + "°C");
+            sumaTemperaturas += temp;
+            let clasificacion = "";
+
+            // Clasificación por rangos
+            if (temp < 0) {
+                clasificacion = "Congelante";
+                extremas++;
+            } else if (temp <= 15) {
+                clasificacion = "Frío";
+            } else if (temp <= 30) {
+                clasificacion = "Templado";
+            } else if (temp <= 40) {
+                clasificacion = "Caluroso";
+            } else {
+                clasificacion = "Peligroso";
+                extremas++;
+            }
+
+            detalleClasificacion += "<p>Temperatura #" + i + " (" + temp + " °C) → <b>" + clasificacion + "</b></p>";
+        }
+
+        // 3. CÁLCULO FINAL Y SALIDA EN PANTALLA
+        let promedio = sumaTemperaturas / n;
+        let pantalla = document.getElementById("pantalla");
+
+        pantalla.innerHTML = `
+            <p><b>Temperaturas ingresadas (${n}):</b> ${listaTemperaturas.join(", ")}</p>
+            <hr>
+            ${detalleClasificacion}
+            <hr>
+            <p>Promedio total = <b>${promedio.toFixed(2)} °C</b></p>
+            <p>Temperaturas extremas (Congelante o Peligroso) = <b>${extremas}</b></p>
+        `;
+    </script>
+</body>
+</html>

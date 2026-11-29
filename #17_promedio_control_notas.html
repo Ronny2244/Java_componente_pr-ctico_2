@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio - Promedio con Control de Notas Extremas</title>
+</head>
+<body>
+    <h2>Ejercicio : Promedio con control de notas extremas</h2>
+    <div id="pantalla"></div>
+
+    <script>
+        // 1. VALIDACIÓN DE N: Pedir cantidad de calificaciones (N > 0)
+        let n = Number(prompt("¿Cuántas calificaciones desea ingresar? (N > 0):"));
+
+        while (isNaN(n) || n <= 0 || !Number.isInteger(n)) {
+            n = Number(prompt("Error: Ingrese una cantidad entera mayor a 0:"));
+        }
+
+        // Acumuladores y contadores
+        let sumaGeneral = 0;
+        let sumaAprobados = 0;
+        let contAprobados = 0;
+        let sumaReprobados = 0;
+        let contReprobados = 0;
+
+        // Variables para nota más alta y más baja (iniciadas fuera de los límites 0-20)
+        let notaMayor = -1;
+        let notaMenor = 21;
+        let listaNotas = [];
+
+        // 2. PROCESO: Ciclo repetitivo para leer las N calificaciones
+        for (let i = 1; i <= n; i++) {
+            let nota = Number(prompt("Ingrese la calificación #" + i + " (entre 0 y 20):"));
+
+            // Validación exigida: (nota < 0) O (nota > 20)
+            while (isNaN(nota) || (nota < 0 || nota > 20)) {
+                nota = Number(prompt("Nota fuera de rango (0-20). Vuelva a ingresar la calificación #" + i + ":"));
+            }
+
+            // CONDICIÓN ANIDADA PARA VALIDAR Y CLASIFICAR
+            if (nota >= 0 && nota <= 20) {
+                listaNotas.push(nota);
+                sumaGeneral += nota;
+
+                // Actualizar nota mayor y nota menor
+                if (nota > notaMayor) {
+                    notaMayor = nota;
+                }
+                if (nota < notaMenor) {
+                    notaMenor = nota;
+                }
+
+                // Clasificación anidada: Aprobados (>= 14) vs Reprobados (< 14)
+                if (nota >= 14) {
+                    sumaAprobados += nota;
+                    contAprobados++;
+                } else {
+                    sumaReprobados += nota;
+                    contReprobados++;
+                }
+            }
+        }
+
+        // 3. CÁLCULOS FINALES
+        // Promedio general truncado a 1 decimal (ej. 91 / 6 = 15.166 -> 15.1)
+        let promedioGeneral = Math.floor((sumaGeneral / n) * 10) / 10;
+
+        // Promedio de aprobados (validando que exista al menos 1 aprobado)
+        let promedioAprobados = (contAprobados > 0) 
+            ? (Math.floor((sumaAprobados / contAprobados) * 10) / 10) 
+            : "No hubo aprobados";
+
+        // Promedio de reprobados (validando que exista al menos 1 reprobado)
+        let promedioReprobados = (contReprobados > 0) 
+            ? (Math.floor((sumaReprobados / contReprobados) * 10) / 10) 
+            : "No hubo reprobados";
+
+        // Porcentaje de estudiantes aprobados (> 70% según regla)
+        let porcentajeAprobados = (contAprobados / n) * 100;
+        let resultadoRendimiento = (porcentajeAprobados > 70) 
+            ? "Excelente rendimiento" 
+            : "Debe mejorar";
+
+        // 4. SALIDA DE RESULTADOS EN EL NAVEGADOR
+        document.getElementById("pantalla").innerHTML = `
+            <p><b>Notas ingresadas (${n}):</b> ${listaNotas.join(", ")}</p>
+            <hr>
+            <p>Promedio general: <b>${promedioGeneral}</b></p>
+            <p>Promedio aprobados: <b>${promedioAprobados}</b></p>
+            <p>Promedio reprobados: <b>${promedioReprobados}</b></p>
+            <p>Mayor: <b>${notaMayor}</b>, Menor: <b>${notaMenor}</b></p>
+            <p>Resultado: <b>${resultadoRendimiento}</b> (${porcentajeAprobados.toFixed(1)}% de aprobados)</p>
+        `;
+    </script>
+</body>
+</html>

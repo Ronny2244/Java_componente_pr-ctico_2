@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Análisis de números especiales</title>
+</head>
+<body>
+    <h1>Análisis de números especiales</h1>
+    <button onclick="ejecutar()">Ejecutar algoritmo</button>
+    <pre id="salida">Presione el botón para comenzar.</pre>
+
+    <script>
+    /* Pide un número por teclado; devuelve null si se cancela. */
+    function pedirNumero(mensaje) {
+    let texto = prompt(mensaje);
+    if (texto === null) return null;
+    return Number(texto);
+    }
+
+    function ejecutar() {
+    const salida = document.getElementById("salida");
+
+    // Validar N (entero mayor que 0)
+    let n = pedirNumero("¿Cuántos números enteros desea ingresar?");
+    while (n !== null && (isNaN(n) || n <= 0 || !Number.isInteger(n))) {
+    n = pedirNumero("N debe ser un entero mayor que 0. Intente de nuevo:");
+    }
+    if (n === null) return;
+
+    // Acumuladores y contadores por categoría
+    let sumaPosPares = 0, contPosPares = 0;   // positivos y pares
+    let sumaNegX3 = 0, contNegX3 = 0;         // negativos y múltiplos de 3
+    let contImparesX5 = 0;                    // impares y múltiplos de 5 (solo se cuentan)
+    const especiales = [];                    // números que cumplen más de una condición
+    let detalle = "";
+
+    //Ciclo FOR: un número por vuelta
+    for (let i = 1; i <= n; i++) {
+    let num = pedirNumero("Número " + i + " de " + n + " (entero distinto de 0):");
+    if (num === null) return;
+
+    // Ciclo WHILE de validación: debe ser entero y distinto de 0
+    while (isNaN(num) || !Number.isInteger(num) || num === 0) {
+      num = pedirNumero("Valor no válido. Ingrese un entero distinto de 0 (número " + i + "):");
+      if (num === null) return;
+    }
+
+    // Cuántas condiciones cumple este número
+    let condiciones = 0;
+
+    // Condición 1: positivo Y par
+    if ((num > 0) && (num % 2 === 0)) {
+      sumaPosPares += num;
+      contPosPares++;
+      condiciones++;
+    }
+
+    // Condición 2: negativo Y múltiplo de 3
+    if ((num < 0) && (num % 3 === 0)) {
+      sumaNegX3 += num;
+      contNegX3++;
+      condiciones++;
+    }
+
+    // Condición 3: impar Y múltiplo de 5 
+    if ((Math.abs(num) % 2 === 1) && (num % 5 === 0)) {
+      contImparesX5++;
+      condiciones++;
+    }
+
+    // Si cumple más de una condición, es un "Número especial"
+    if (condiciones > 1) {
+      especiales.push(num);
+      detalle += num + " -> Número especial\n";
+    }
+    }
+
+    //Mostrar totales y sumas de cada tipo
+    salida.textContent =
+    (detalle ? detalle + "\n" : "") +
+    "Positivos Pares: " + sumaPosPares + " (cantidad: " + contPosPares + ")\n" +
+    "Negativos x3: " + sumaNegX3 + " (cantidad: " + contNegX3 + ")\n" +
+    "Impares x5: " + contImparesX5 + "\n" +
+    "Especiales: " + (especiales.length > 0 ? especiales.join(", ") : "ninguno");
+    }
+    </script>
+</body>
+</html>

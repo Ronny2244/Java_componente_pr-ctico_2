@@ -1,0 +1,61 @@
+ <script>
+// Inicio del algoritmo
+let numeroEvaluar = 0, divisor = 1, sumaDivisores = 0;
+
+// Parte 1: Verificar si un número ingresado n es perfecto
+numeroEvaluar = Number(prompt("Ingrese un número entero positivo para comprobar si es perfecto:"));
+
+if (numeroEvaluar > 0) 
+{
+    while (divisor < numeroEvaluar) 
+    {
+        if (numeroEvaluar % divisor == 0) 
+        {
+            sumaDivisores = sumaDivisores + divisor;
+        }
+        divisor++;
+    }
+
+    if (sumaDivisores == numeroEvaluar) 
+    {
+        document.write("El número " + numeroEvaluar + " ES un número perfecto.<br><br>");
+    } 
+    else 
+    {
+        document.write("El número " + numeroEvaluar + " NO es un número perfecto.<br><br>");
+    }
+} 
+else 
+{
+    document.write("Error: Debe ingresar un número entero positivo.<br><br>");
+}
+
+// Parte 2: Imprimir los 4 primeros números perfectos
+let numeroActual = 2, contadorPerfectos = 0, divAux = 1, acumulador = 0;
+
+document.write("Los 4 primeros números perfectos son:<br>");
+
+while (contadorPerfectos < 4) 
+{
+    divAux = 1;
+    acumulador = 0;
+
+    while (divAux < numeroActual) 
+    {
+        if (numeroActual % divAux == 0) 
+        {
+            acumulador = acumulador + divAux;
+        }
+        divAux++;
+    }
+
+    if (acumulador == numeroActual) 
+    {
+        document.write(numeroActual + "<br>");
+        contadorPerfectos++;
+    }
+
+    numeroActual++;
+}
+// Fin del algoritmo
+</script>
