@@ -1,0 +1,1 @@
+Se creó este repositorio para poder presentar los ejercicios con el formato .html creados mediante la aplicación VisualCode Studio, del componente práctico #2 de la materia de ALGORITMO Y LÓGICA DE PROGRAMACIÓN.
